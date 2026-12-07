@@ -35,6 +35,7 @@ def renameAll():
     pathlist = Path(args.path).glob('**/*.mp3')
     for path in pathlist:
         strpath = str(path)
+        relative = strpath.replace(args.path, "")
         try:
             tags = EasyID3(strpath)
         except ID3NoHeaderError:
@@ -44,12 +45,12 @@ def renameAll():
         artist = tags.get("artist", ["Unknown"])[0]
         album = tags.get("album", ["Unknown"])[0]
         # print(f"Path: {strpath} - \"{title}\" by {artist} in {album}")
-        removing = [artist, album, "Official Audio", "Official Video", "Official", "Music Video", "Lyric Video", "Visualizer", "-", "()", "[]", "\"\""]
+        removing = [artist, album, "Official ", "Video", "Audio", "Music Video", "Lyric Video", "Visualizer", "-", "()", "[]", "\"\""]
         pattern = "|".join(map(re.escape, removing))
         title = re.sub(pattern, "", title)
         title = title.replace("  ", " ")
         title = re.sub(pattern, "", title)
-        print(f"{strpath} - New title: {title}")
+        print(f"{relative} - New title: {title}")
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Organize via renaming")
